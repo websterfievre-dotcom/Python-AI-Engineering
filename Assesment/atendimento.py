@@ -1,39 +1,59 @@
-from produtos import buscar_produto, exibir_produtos
-from relatorios import exibir_nota, calcular_total
+# (4) vários clientes: iniciar/finalizar atendimento
+# (5) identificação "Cliente #"
+# (6)(7)(8)(9)(10) inclusão de itens, validação, total e baixa no estoque
 
-def ler_inteiro(mensagem):
-    while True:
-        try:
-            return int(input(mensagem))
-        except ValueError:
-            print("Erro: informe um número inteiro.")
+def _encontra_produto_por_id(produtos, pid):
+    for i in range(len(produtos)):
+        if int(produtos[i][0]) == pid:
+            return i
+    return -1
 
-def adicionar_item(produtos, itens):
-    exibir_produtos(produtos)
-    codigo = ler_inteiro("ID do produto: ")
-    produto = buscar_produto(produtos, codigo)
-    if produto is None:
-        print("Erro: produto não cadastrado")
-        return
-    quantidade = ler_inteiro("Quantidade: ")
-    if quantidade <= 0:
-        print("Erro: quantidade deve ser maior que zero")
-        return
-    preco = produto[3]
-    itens.append([len(itens) + 1, produto[1], quantidade, preco, preco * quantidade])
-    produto[2] -= quantidade
-    print("Item adicionado.")
-
-def atender_cliente(produtos, numero):
-    cliente = f"Cliente {numero}"
+def iniciar_atendimento(produtos, cliente_num, input_fn=input):
+    """
+    Retorna (itens, total, produtos_atualizados).
+    itens: [[ordem, nome, quant, preco_unit, total_item], ...]
+    total: float
+    """
     itens = []
+    ordem = 1
+    total = 0.0
     while True:
-        print(f"\n{cliente}\n1 - Adicionar item\n2 - Finalizar atendimento")
-        opcao = input("Opção: ")
-        if opcao == "1":
-            adicionar_item(produtos, itens)
-        elif opcao == "2":
-            exibir_nota(cliente, itens)
-            return [cliente, calcular_total(itens)]
-        else:
-            print("Opção inválida.")
+        print("\n[Enter] continua | 'F' finaliza cliente")
+        op = input_fn("Opção: ").strip().upper()
+        if op == "F":
+            break
+
+        # (8) id do produto deve existir
+        try:
+            pid = int(input_fn("Id do produto: ").strip())
+        except ValueError:
+            print("Erro: produto não cadastrado.")
+            continue
+
+        idx = _encontra_produto_por_id(produtos, pid)
+        if idx == -1:
+            print("Erro: produto não cadastrado.")
+            continue
+
+        # (9) quantidade > 0
+        try:
+            quant = int(input_fn("Quantidade: ").strip())
+        except ValueError:
+            print("Erro: quantidade deve ser maior que zero.")
+            continue
+        if quant <= 0:
+            print("Erro: quantidade deve ser maior que zero.")
+            continue
+
+        nome = produtos[idx][1]
+        preco = float(produtos[idx][3])
+
+        # (10) dar baixa no estoque (não validar disponível, conforme enunciado)
+        produtos[idx][2] = int(produtos[idx][2]) - quant
+
+        tot_item = preco * quant
+        itens.append([ordem, nome, quant, preco, tot_item])
+        total += tot_item
+        ordem += 1
+
+    return itens, total, produtos
