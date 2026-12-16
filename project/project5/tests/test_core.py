@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
+from src.config import load_settings
 from src.core import run_query
 from src.metrics import DEFAULT_MODEL, DEFAULT_RATES, Rates, Usage
 from src.provider import ProviderError, ProviderResult, call_openai, offline_fixture, parse_response
@@ -131,6 +132,28 @@ class CoreTests(unittest.TestCase):
             self.assertEqual([r["status"] for r in rows], ["ok", "blocked"])
             self.assertNotIn("Ignore", path.read_text())
             self.assertNotIn("my account", path.read_text())
+
+    def test_loads_local_env_and_respects_shell_override(self):
+        with TemporaryDirectory() as folder, patch.dict("os.environ", {}, clear=True):
+            path = Path(folder) / ".env"
+            self.assertEqual(load_settings(path), {})
+            path.write_text(
+                '# Local test only\nOPENAI_API_KEY="fake-key"\nOPENAI_MODEL=model-test\n'
+                'UNRELATED=value\n', encoding="utf-8-sig",
+            )
+            self.assertEqual(load_settings(path), {
+                "OPENAI_API_KEY": "fake-key", "OPENAI_MODEL": "model-test"
+            })
+            with patch.dict("os.environ", {"OPENAI_API_KEY": "shell-key"}):
+                self.assertEqual(load_settings(path)["OPENAI_API_KEY"], "shell-key")
+
+    def test_malformed_env_does_not_expose_value(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / ".env"
+            path.write_text('OPENAI_API_KEY="fake-unclosed', encoding="utf-8")
+            with self.assertRaises(ValueError) as captured:
+                load_settings(path)
+            self.assertNotIn("fake-unclosed", str(captured.exception))
 
     def test_missing_key_returns_valid_local_fallback(self):
         with TemporaryDirectory() as folder, patch.dict("os.environ", {"OPENAI_API_KEY": ""}):

@@ -16,17 +16,15 @@ Si `py` no está disponible, usa `python`. No hay paquetes que instalar. El modo
 
 ## 2. Ejecutar una consulta real
 
-Configura `OPENAI_API_KEY` como variable de entorno de tu terminal con una clave de tu propio proyecto de OpenAI. Usa [.env.example](.env.example) como referencia; el script **no lee archivos .env automáticamente**. No pongas la clave en el repositorio ni la compartas en un mensaje. No introduzcas datos privados de clientes en las pruebas.
+1. En VS Code, copia `.env.example` y nombra la copia exactamente **`.env`**. Debe quedar dentro de `project/project5`, al lado de este README y de la carpeta `src`.
+2. Abre **`.env`**. Pega tu clave después de `OPENAI_API_KEY=` y guarda el archivo. No modifiques ni pongas la clave en `.env.example`.
+3. Desde el terminal en `project/project5`:
 
 ```powershell
-# PowerShell: pega la clave en la entrada oculta, no en el comando.
-$secret = Read-Host 'OpenAI API key' -AsSecureString
-$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
-Remove-Variable secret
 py src/run_query.py "No puedo entrar a mi cuenta. ¿Qué hago?"
-# Al terminar, opcionalmente borra la variable de la sesión:
-Remove-Item Env:OPENAI_API_KEY
 ```
+
+El script lee `.env` automáticamente y Git lo ignora. No compartas la clave ni uses datos privados de clientes en las pruebas. Si ya tenías una clave cargada en el terminal como variable de entorno, tendrá prioridad sobre el archivo; abre un terminal nuevo o elimina esa variable con `Remove-Item Env:OPENAI_API_KEY`.
 
 | Variable | Uso |
 | --- | --- |
