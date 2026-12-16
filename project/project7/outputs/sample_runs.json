@@ -1,0 +1,166 @@
+{
+  "mode": "offline_demo",
+  "correct_routes": 14,
+  "total_queries": 14,
+  "routes": [
+    {
+      "expected": "hr",
+      "found": "hr",
+      "status": "answered"
+    },
+    {
+      "expected": "hr",
+      "found": "hr",
+      "status": "answered"
+    },
+    {
+      "expected": "hr",
+      "found": "hr",
+      "status": "answered"
+    },
+    {
+      "expected": "tech",
+      "found": "tech",
+      "status": "answered"
+    },
+    {
+      "expected": "tech",
+      "found": "tech",
+      "status": "answered"
+    },
+    {
+      "expected": "tech",
+      "found": "tech",
+      "status": "answered"
+    },
+    {
+      "expected": "finance",
+      "found": "finance",
+      "status": "answered"
+    },
+    {
+      "expected": "finance",
+      "found": "finance",
+      "status": "answered"
+    },
+    {
+      "expected": "finance",
+      "found": "finance",
+      "status": "answered"
+    },
+    {
+      "expected": "clarify",
+      "found": "clarify",
+      "status": "clarify"
+    },
+    {
+      "expected": "clarify",
+      "found": "clarify",
+      "status": "clarify"
+    },
+    {
+      "expected": "out_of_scope",
+      "found": "out_of_scope",
+      "status": "out_of_scope"
+    },
+    {
+      "expected": "clarify",
+      "found": "clarify",
+      "status": "clarify"
+    },
+    {
+      "expected": "finance",
+      "found": "finance",
+      "status": "answered"
+    }
+  ],
+  "examples": [
+    {
+      "question": "Como solicito vacaciones?",
+      "department": "hr",
+      "route_confidence": 0.9,
+      "route_reason": "Regra lexical da demonstração.",
+      "status": "answered",
+      "answer": "Abre Ausencias, elige Nueva solicitud, selecciona Vacaciones y completa las fechas. Pulsa Enviar; la solicitud queda pendiente hasta la decisión del responsable directo.",
+      "citations": [
+        {
+          "id": "hr-001",
+          "title": "Solicitar vacaciones",
+          "department": "hr",
+          "source": "data/hr_docs/manual.md",
+          "text": "Solicitar vacaciones\nAbre Ausencias, elige Nueva solicitud, selecciona Vacaciones y completa las fechas. Pulsa Enviar; la solicitud queda pendiente hasta la decisión del responsable directo.",
+          "similarity": 0.27735
+        }
+      ],
+      "retrieved_ids": [
+        "hr-001",
+        "hr-003",
+        "hr-002"
+      ]
+    },
+    {
+      "question": "A tela do contracheque não abre.",
+      "department": "tech",
+      "route_confidence": 0.95,
+      "route_reason": "A pergunta descreve um erro na tela.",
+      "status": "answered",
+      "answer": "Si la pantalla de nómina no abre o queda en blanco, actualiza el navegador, prueba en ventana privada y reporta a TI el navegador y la hora del fallo. No adjuntes contracheques.",
+      "citations": [
+        {
+          "id": "tech-002",
+          "title": "Pantalla de nómina no carga",
+          "department": "tech",
+          "source": "data/tech_docs/manual.md",
+          "text": "Pantalla de nómina no carga\nSi la pantalla de nómina no abre o queda en blanco, actualiza el navegador, prueba en ventana privada y reporta a TI el navegador y la hora del fallo. No adjuntes contracheques.",
+          "similarity": 0.547723
+        }
+      ],
+      "retrieved_ids": [
+        "tech-002"
+      ]
+    },
+    {
+      "question": "Como baixar o contracheque?",
+      "department": "finance",
+      "route_confidence": 0.9,
+      "route_reason": "Regra lexical da demonstração.",
+      "status": "answered",
+      "answer": "Abre Mi nómina, selecciona el período publicado y pulsa Descargar PDF en tu recibo. Solo puedes descargar tus propios contracheques publicados.",
+      "citations": [
+        {
+          "id": "finance-002",
+          "title": "Descargar contracheque",
+          "department": "finance",
+          "source": "data/finance_docs/manual.md",
+          "text": "Descargar contracheque\nAbre Mi nómina, selecciona el período publicado y pulsa Descargar PDF en tu recibo. Solo puedes descargar tus propios contracheques publicados.",
+          "similarity": 0.762001
+        }
+      ],
+      "retrieved_ids": [
+        "finance-002",
+        "finance-024",
+        "finance-021"
+      ]
+    },
+    {
+      "question": "Tenho um problema com meu pagamento.",
+      "department": "clarify",
+      "route_confidence": 0.35,
+      "route_reason": "Há mais de uma intenção possível.",
+      "status": "clarify",
+      "answer": "Você pode dizer se precisa de ajuda com RH, um problema técnico ou Finanças?",
+      "citations": [],
+      "retrieved_ids": []
+    },
+    {
+      "question": "Preciso de defesa em um processo judicial.",
+      "department": "out_of_scope",
+      "route_confidence": 0.9,
+      "route_reason": "Legal está fora do escopo.",
+      "status": "out_of_scope",
+      "answer": "Essa solicitação está fora das três áreas atendidas.",
+      "citations": [],
+      "retrieved_ids": []
+    }
+  ]
+}

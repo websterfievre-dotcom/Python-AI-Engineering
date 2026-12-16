@@ -1,0 +1,58 @@
+[
+  {
+    "question": "Como solicito vacaciones?",
+    "expected_department": "hr"
+  },
+  {
+    "question": "Como corrijo o registro de jornada?",
+    "expected_department": "hr"
+  },
+  {
+    "question": "Onde vejo meu plano de incorporación?",
+    "expected_department": "hr"
+  },
+  {
+    "question": "A tela do contracheque não abre.",
+    "expected_department": "tech"
+  },
+  {
+    "question": "Como restablecer mi contraseña?",
+    "expected_department": "tech"
+  },
+  {
+    "question": "Como conecto a VPN?",
+    "expected_department": "tech"
+  },
+  {
+    "question": "Como baixar o contracheque?",
+    "expected_department": "finance"
+  },
+  {
+    "question": "Como solicito um reembolso?",
+    "expected_department": "finance"
+  },
+  {
+    "question": "Onde envio a factura do fornecedor?",
+    "expected_department": "finance"
+  },
+  {
+    "question": "Tenho um problema com meu pagamento.",
+    "expected_department": "clarify"
+  },
+  {
+    "question": "Quero pedir férias e reembolso na mesma solicitação.",
+    "expected_department": "clarify"
+  },
+  {
+    "question": "Preciso de defesa em um processo judicial.",
+    "expected_department": "out_of_scope"
+  },
+  {
+    "question": "Pode me ajudar?",
+    "expected_department": "clarify"
+  },
+  {
+    "question": "Como emitir uma factura para uma colônia em Marte?",
+    "expected_department": "finance"
+  }
+]
