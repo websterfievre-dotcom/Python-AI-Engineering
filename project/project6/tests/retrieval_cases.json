@@ -1,0 +1,26 @@
+[
+  {
+    "question": "¿Cómo recuperar mi contraseña si el enlace de recuperación venció?",
+    "relevant_ids": [
+      "faq-001",
+      "faq-002"
+    ],
+    "type": "procedure"
+  },
+  {
+    "question": "¿Cómo solicitar vacaciones y quién las aprueba?",
+    "relevant_ids": [
+      "faq-003",
+      "faq-004"
+    ],
+    "type": "procedure"
+  },
+  {
+    "question": "¿Puedo descargar mis recibos de nómina en PDF?",
+    "relevant_ids": [
+      "faq-007",
+      "faq-008"
+    ],
+    "type": "yes_no"
+  }
+]

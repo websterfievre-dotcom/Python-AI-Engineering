@@ -1,0 +1,62 @@
+[
+  {
+    "user_question": "¿Cómo recuperar mi contraseña si el enlace de recuperación venció?",
+    "system_answer": "El enlace para recuperar la contraseña vence a los 30 minutos y solo puede usarse una vez. Fuentes: [faq-002]",
+    "chunks_related": [
+      {
+        "id": "faq-002",
+        "text": "## Recuperación de contraseña: caducidad\nEl enlace para recuperar la contraseña vence a los 30 minutos y solo puede usarse una vez. Si el enlace de recuperación caducó, solicita otro desde «Olvidé mi contraseña» y utiliza únicamente el mensaje más reciente. El cambio de contraseña no desactiva la verificación de dos pasos. Si ya no controlas el correo de tu cuenta, no compartas credenciales: pide a tu administrador que verifique tu identidad y actualice tu acceso.\n\n",
+        "tokens": 119,
+        "title": "Recuperación de contraseña: caducidad",
+        "similarity": 0.464758
+      },
+      {
+        "id": "faq-001",
+        "text": "## Recuperación de contraseña: pasos\nManual ficticio de Nimbus Personas, una plataforma SaaS de recursos humanos creada exclusivamente para este ejercicio. Para recuperar la contraseña, abre la pantalla de acceso y pulsa «Olvidé mi contraseña». Introduce el correo asociado a tu cuenta y selecciona «Enviar enlace». Abre el último correo de recuperación y define una contraseña nueva. Si no llega el correo, revisa la carpeta de spam y confirma que escribiste la dirección correcta. El equipo de soporte nunca solicita tu contraseña.\n\n",
+        "tokens": 123,
+        "title": "Recuperación de contraseña: pasos",
+        "similarity": 0.431517
+      }
+    ]
+  },
+  {
+    "user_question": "¿Cómo solicitar vacaciones y quién las aprueba?",
+    "system_answer": "Para solicitar vacaciones, abre «Ausencias», pulsa «Nueva solicitud» y elige el tipo «Vacaciones». Fuentes: [faq-003]",
+    "chunks_related": [
+      {
+        "id": "faq-003",
+        "text": "## Vacaciones: solicitar días\nPara solicitar vacaciones, abre «Ausencias», pulsa «Nueva solicitud» y elige el tipo «Vacaciones». Selecciona la fecha de inicio y la fecha de fin. Antes de pulsar «Enviar», verifica el saldo que muestra la pantalla y confirma el responsable de aprobación. La solicitud queda «Pendiente» hasta que tu responsable decida. El envío de una solicitud de vacaciones no significa que ya esté aprobada. El calendario personal indica el estado con una etiqueta visible.\n\n",
+        "tokens": 120,
+        "title": "Vacaciones: solicitar días",
+        "similarity": 0.356034
+      },
+      {
+        "id": "faq-004",
+        "text": "## Vacaciones: aprobación y cancelación\nCuando solicitas vacaciones, tu responsable directo recibe la solicitud en «Ausencias pendientes». El responsable puede aprobar, rechazar o pedir una corrección. Para cancelar vacaciones pendientes, abre la solicitud y pulsa «Cancelar solicitud». Si las vacaciones ya fueron aprobadas, solicita una modificación mediante el mismo detalle: el cambio debe pasar por aprobación. Las solicitudes canceladas permanecen visibles en el historial para que el empleado pueda consultar cuándo hizo la solicitud.\n\n",
+        "tokens": 123,
+        "title": "Vacaciones: aprobación y cancelación",
+        "similarity": 0.220863
+      }
+    ]
+  },
+  {
+    "user_question": "¿Puedo descargar mis recibos de nómina en PDF?",
+    "system_answer": "Sí, puedes descargar tus propios recibos de nómina en PDF una vez publicados. Fuentes: [faq-008]",
+    "chunks_related": [
+      {
+        "id": "faq-007",
+        "text": "## Recibos de nómina: descargar PDF\nPara descargar un recibo de nómina en PDF, abre «Mi nómina» y selecciona el período correspondiente. Abre el recibo publicado y pulsa «Descargar PDF». Puedes descargar tus propios recibos desde el navegador. El documento se guarda en la carpeta de descargas del dispositivo. Un recibo de nómina no publicado todavía no aparece en el listado, aunque el período ya haya terminado. Contacta con el equipo de nómina si falta un período.\n\n",
+        "tokens": 124,
+        "title": "Recibos de nómina: descargar PDF",
+        "similarity": 0.708683
+      },
+      {
+        "id": "faq-008",
+        "text": "## Recibos de nómina: permisos y formato\nSí, puedes descargar tus propios recibos de nómina en PDF una vez publicados. La descarga está disponible en el detalle del recibo dentro de «Mi nómina». Por privacidad, un empleado no puede descargar recibos de colegas. Solo el personal de nómina con el permiso correspondiente puede consultar otros recibos. Si ves el período pero no aparece el botón «Descargar PDF», comprueba si el recibo está publicado y si usas tu propia sesión.\n\n",
+        "tokens": 121,
+        "title": "Recibos de nómina: permisos y formato",
+        "similarity": 0.68516
+      }
+    ]
+  }
+]

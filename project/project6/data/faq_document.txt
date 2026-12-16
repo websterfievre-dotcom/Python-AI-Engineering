@@ -1,0 +1,71 @@
+## Recuperación de contraseña: pasos
+Manual ficticio de Nimbus Personas, una plataforma SaaS de recursos humanos creada exclusivamente para este ejercicio. Para recuperar la contraseña, abre la pantalla de acceso y pulsa «Olvidé mi contraseña». Introduce el correo asociado a tu cuenta y selecciona «Enviar enlace». Abre el último correo de recuperación y define una contraseña nueva. Si no llega el correo, revisa la carpeta de spam y confirma que escribiste la dirección correcta. El equipo de soporte nunca solicita tu contraseña.
+
+## Recuperación de contraseña: caducidad
+El enlace para recuperar la contraseña vence a los 30 minutos y solo puede usarse una vez. Si el enlace de recuperación caducó, solicita otro desde «Olvidé mi contraseña» y utiliza únicamente el mensaje más reciente. El cambio de contraseña no desactiva la verificación de dos pasos. Si ya no controlas el correo de tu cuenta, no compartas credenciales: pide a tu administrador que verifique tu identidad y actualice tu acceso.
+
+## Vacaciones: solicitar días
+Para solicitar vacaciones, abre «Ausencias», pulsa «Nueva solicitud» y elige el tipo «Vacaciones». Selecciona la fecha de inicio y la fecha de fin. Antes de pulsar «Enviar», verifica el saldo que muestra la pantalla y confirma el responsable de aprobación. La solicitud queda «Pendiente» hasta que tu responsable decida. El envío de una solicitud de vacaciones no significa que ya esté aprobada. El calendario personal indica el estado con una etiqueta visible.
+
+## Vacaciones: aprobación y cancelación
+Cuando solicitas vacaciones, tu responsable directo recibe la solicitud en «Ausencias pendientes». El responsable puede aprobar, rechazar o pedir una corrección. Para cancelar vacaciones pendientes, abre la solicitud y pulsa «Cancelar solicitud». Si las vacaciones ya fueron aprobadas, solicita una modificación mediante el mismo detalle: el cambio debe pasar por aprobación. Las solicitudes canceladas permanecen visibles en el historial para que el empleado pueda consultar cuándo hizo la solicitud.
+
+## Trabajo remoto: dónde se configura
+La modalidad de trabajo remoto se configura en «Administración», dentro de «Modalidades de trabajo». El administrador puede crear una modalidad híbrida y asignarla a un equipo. Los empleados consultan su modalidad en el perfil, pero no pueden editarla. Un cambio en la modalidad de trabajo remoto no cambia por sí solo el horario ni el lugar contractual. Para una excepción temporal, solicita la aprobación del responsable según el procedimiento interno de tu organización.
+
+## Trabajo remoto: registrar una jornada
+Para registrar un día de trabajo remoto, abre el calendario, selecciona la fecha y pulsa «Marcar trabajo remoto». El formulario muestra la modalidad activa y, si corresponde, requiere aprobación. Los responsables ven las jornadas remotas en el calendario de equipo. Esta marca informa dónde trabajas, pero no sustituye un registro de entrada o salida. Si no aparece la opción, confirma con el administrador si tu equipo tiene una modalidad compatible.
+
+## Recibos de nómina: descargar PDF
+Para descargar un recibo de nómina en PDF, abre «Mi nómina» y selecciona el período correspondiente. Abre el recibo publicado y pulsa «Descargar PDF». Puedes descargar tus propios recibos desde el navegador. El documento se guarda en la carpeta de descargas del dispositivo. Un recibo de nómina no publicado todavía no aparece en el listado, aunque el período ya haya terminado. Contacta con el equipo de nómina si falta un período.
+
+## Recibos de nómina: permisos y formato
+Sí, puedes descargar tus propios recibos de nómina en PDF una vez publicados. La descarga está disponible en el detalle del recibo dentro de «Mi nómina». Por privacidad, un empleado no puede descargar recibos de colegas. Solo el personal de nómina con el permiso correspondiente puede consultar otros recibos. Si ves el período pero no aparece el botón «Descargar PDF», comprueba si el recibo está publicado y si usas tu propia sesión.
+
+## Registro horario: entrada y salida
+Para registrar la entrada, abre «Jornada» y pulsa «Registrar entrada». Al terminar, usa «Registrar salida». El sistema muestra la hora y la zona horaria que se aplicaron al registro. Si olvidas registrar la salida, no dupliques la entrada del día siguiente. Utiliza la opción «Solicitar corrección» para indicar la hora correcta. Tu responsable puede revisar cada solicitud y decidir si autoriza el ajuste del registro horario.
+
+## Registro horario: correcciones
+El historial de «Jornada» permite consultar registros horarios por fecha. Abre un día y elige «Solicitar corrección» para corregir una entrada o salida. Justifica el cambio y revisa las horas antes de guardar. La corrección queda pendiente hasta su aprobación; la jornada original sigue visible mientras tanto. Los empleados no pueden editar directamente un registro validado. El equipo de recursos humanos puede consultar el historial de cambios con los permisos apropiados.
+
+## Gastos: presentar un reembolso
+Abre «Gastos», elige «Nuevo reembolso» e indica la fecha, la categoría, el importe y la moneda. Adjunta un comprobante legible antes de enviar. El formulario permite guardar como borrador y continuar más tarde. No incluyas fotografías de tarjetas bancarias ni documentos ajenos al gasto. El reembolso aparece «En revisión» después del envío. La aprobación del gasto y el pago son estados diferentes; consulta ambos en el detalle de la solicitud.
+
+## Gastos: consultar un estado
+El listado «Mis gastos» muestra si un reembolso está en borrador, en revisión, aprobado o pagado. Abre el detalle del gasto para consultar la fecha del último cambio y los comentarios. Si el comprobante es ilegible, el responsable puede devolverlo para corrección. Corrige la solicitud existente en vez de crear una duplicada. El chatbot no puede ver tus gastos ni confirmar fechas de pago; esa información se consulta en la plataforma.
+
+## Perfil: actualizar contacto
+En «Mi perfil», abre «Datos de contacto» para editar el número de teléfono o la dirección postal. Pulsa «Guardar» y vuelve a abrir el perfil para comprobar el cambio. El correo que utilizas para iniciar sesión se gestiona por separado: no cambia cuando editas el correo de contacto. Si el campo está bloqueado, contacta con el administrador de tu organización. El chatbot no puede modificar los datos de los empleados.
+
+## Perfil: contacto de emergencia
+Puedes registrar un contacto de emergencia en «Mi perfil», dentro de la sección del mismo nombre. Guarda el nombre, el teléfono y la relación con esa persona con su autorización. La información no aparece en el directorio público de empleados. Solo los perfiles administrativos autorizados pueden consultarla cuando sea necesario. Para quitar un contacto antiguo, abre su ficha, selecciona «Eliminar» y confirma la operación antes de agregar otro contacto.
+
+## Incorporación: tareas del primer día
+El espacio «Incorporación» reúne las tareas del primer día de una persona nueva. Abre el plan asignado, lee la descripción de cada tarea y marca como completadas las que hayas terminado. Algunas tareas solo las puede cerrar el responsable, aunque el empleado adjunte la información solicitada. Las fechas y los responsables aparecen en el detalle de cada tarea. Si no ves ningún plan de incorporación, consulta con recursos humanos.
+
+## Incorporación: crear un plan de equipo
+En «Administración», abre «Incorporación» y selecciona una plantilla. Define las tareas, asigna a cada una un responsable y revisa el calendario antes de publicar el plan. Una plantilla se puede reutilizar con varias personas sin copiar su progreso anterior. Las tareas completadas quedan visibles para los responsables autorizados. Si se modifica una plantilla después de asignarla, revisa por separado los planes que ya están activos.
+
+## Acceso: verificación de dos pasos
+Para activar la verificación de dos pasos, abre «Seguridad» en tu perfil y selecciona «Configurar autenticador». Escanea el código con tu aplicación y escribe el código de confirmación solo dentro de la plataforma. Guarda los códigos de respaldo en un lugar seguro. No envíes códigos por correo ni por chat. La función protege el inicio de sesión y no cambia los permisos de acceso a módulos de recursos humanos.
+
+## Acceso: recuperar el segundo factor
+Si cambias de teléfono y pierdes el autenticador, intenta iniciar sesión con un código de respaldo que no hayas usado. Si no tienes ninguno, pide ayuda al administrador de tu organización. El administrador debe verificar tu identidad antes de reiniciar el segundo factor. Volver a instalar un navegador no elimina la verificación de dos pasos. El chatbot nunca pedirá un código de respaldo ni un código de autenticación.
+
+## Permisos: roles de acceso
+La plataforma distingue los roles de empleado, responsable y administrador. El empleado accede principalmente a sus datos y solicitudes. El responsable puede aprobar solicitudes de su equipo. El administrador cambia la configuración de la organización según los permisos asignados. Un cargo o título visible no modifica el rol automáticamente. Para revisar los permisos efectivos, abre la ficha del usuario en «Administración» y consulta las opciones habilitadas.
+
+## Permisos: solicitar un cambio de rol
+Cuando necesites acceder a un módulo nuevo, consulta primero si el módulo pertenece a tu trabajo. Pide al administrador el permiso mínimo necesario e indica el motivo y la duración del acceso. La solicitud de cambio de rol no se aprueba automáticamente. Los cambios pueden requerir una revisión interna y quedan en el historial administrativo. El chatbot no puede otorgar permisos ni desbloquear módulos por su cuenta.
+
+## Reportes: exportar asistencia
+Los responsables autorizados pueden exportar un reporte de asistencia desde «Reportes». Selecciona el equipo y el intervalo de fechas, confirma la zona horaria y pulsa «Exportar CSV». El archivo refleja los registros visibles en el momento de la exportación. Las correcciones aún pendientes no se tratan como aprobadas. Limita el archivo a las personas y fechas necesarias para el trabajo que vas a realizar.
+
+## Reportes: resolver una exportación vacía
+Si la exportación de asistencia está vacía, revisa el intervalo de fechas, el equipo elegido y si tienes permiso para ver sus registros. Borra los filtros y prueba con un único día en el que conozcas que hubo actividad. Los filtros se aplican antes de generar el CSV. La exportación no muestra registros de otros equipos cuando tu perfil no tiene acceso a ellos. Contacta al administrador si el problema continúa.
+
+## Notificaciones: preferencias personales
+En «Mi perfil», abre «Notificaciones» para elegir qué mensajes se envían por correo y cuáles se muestran en la aplicación. Los cambios se guardan para tu usuario, no para todo el equipo. Algunas comunicaciones administrativas obligatorias no se pueden desactivar desde las preferencias. Si una notificación no llega, abre primero el centro de notificaciones de la plataforma y comprueba que estás usando la cuenta de la organización correcta.
+
+## Notificaciones: recordatorios de aprobación
+Los responsables reciben recordatorios cuando tienen solicitudes pendientes. Para revisar las pendientes, abre el centro de notificaciones y filtra por «Aprobaciones». Marca como leídos los avisos consultados; esto no cambia el estado de la solicitud. Si no estás disponible, tu organización puede asignar otro responsable autorizado. Los recordatorios no aprueban ninguna solicitud automáticamente y no sustituyen la revisión de la información enviada por el empleado.

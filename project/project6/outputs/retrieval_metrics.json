@@ -1,0 +1,37 @@
+{
+  "mode": "demo",
+  "queries": 3,
+  "relevant_chunks": 6,
+  "returned_chunks": 6,
+  "precision": 1.0,
+  "queries_returning_2_to_5": 3,
+  "details": [
+    {
+      "question_type": "procedure",
+      "retrieved_ids": [
+        "faq-002",
+        "faq-001"
+      ],
+      "relevant": 2,
+      "retrieved": 2
+    },
+    {
+      "question_type": "procedure",
+      "retrieved_ids": [
+        "faq-003",
+        "faq-004"
+      ],
+      "relevant": 2,
+      "retrieved": 2
+    },
+    {
+      "question_type": "yes_no",
+      "retrieved_ids": [
+        "faq-007",
+        "faq-008"
+      ],
+      "relevant": 2,
+      "retrieved": 2
+    }
+  ]
+}
