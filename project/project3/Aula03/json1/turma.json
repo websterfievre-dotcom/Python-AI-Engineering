@@ -1,0 +1,22 @@
+[
+  {
+    "nome": "Aluno 01",
+    "nota1": 7.5,
+    "nota2": 8
+  },
+  {
+    "nome": "Aluno 02",
+    "nota1": 7.5,
+    "nota2": 8.5
+  },
+  {
+    "nome": "Aluno 03",
+    "nota1": 7.5,
+    "nota2": 7
+  },
+  {
+    "nome": "Aluno 04",
+    "nota1": 5.5,
+    "nota2": 6
+  }
+]

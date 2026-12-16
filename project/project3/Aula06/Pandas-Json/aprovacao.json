@@ -1,0 +1,22 @@
+[
+  {
+    "nome": "Aluno 01",
+    "média": 7.8,
+    "status": "Aprovado"
+  },
+  {
+    "nome": "Aluno 02",
+    "média": 8.0,
+    "status": "Aprovado"
+  },
+  {
+    "nome": "Aluno 03",
+    "média": 7.2,
+    "status": "Aprovado"
+  },
+  {
+    "nome": "Aluno 04",
+    "média": 5.8,
+    "status": "Prova final"
+  }
+]
