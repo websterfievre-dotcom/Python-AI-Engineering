@@ -155,6 +155,18 @@ class CoreTests(unittest.TestCase):
                 load_settings(path)
             self.assertNotIn("fake-unclosed", str(captured.exception))
 
+    def test_cli_default_json_preserves_accents_and_human_view_is_optional(self):
+        with TemporaryDirectory() as folder:
+            args = [sys.executable, "src/run_query.py", "--demo", "--metrics",
+                    str(Path(folder) / "metrics.csv"), "No puedo entrar a mi cuenta"]
+            plain = subprocess.run(args, cwd=ROOT, check=True, capture_output=True, encoding="utf-8")
+            human = subprocess.run([*args, "--human"], cwd=ROOT, check=True,
+                                   capture_output=True, encoding="utf-8")
+        self.assertIn("recuperación", plain.stdout)
+        self.assertIn("answer", json.loads(plain.stdout))
+        self.assertIn("Próximos passos", human.stdout)
+        self.assertIn("Origem: mock", human.stdout)
+
     def test_missing_key_returns_valid_local_fallback(self):
         with TemporaryDirectory() as folder, patch.dict("os.environ", {"OPENAI_API_KEY": ""}):
             result = subprocess.run(

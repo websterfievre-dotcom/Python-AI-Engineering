@@ -1,60 +1,39 @@
-# Project 6 · Chatbot RAG de soporte para RR. HH.
+# Project 6 · Chatbot que responde com base em um documento
 
-Nimbus Personas es un SaaS ficticio de recursos humanos. Este chatbot ayuda al equipo de soporte a encontrar respuestas en su manual de preguntas frecuentes sobre contraseñas, vacaciones, nómina, asistencia y otros procesos. En vez de pedir al modelo que conteste de memoria, el programa recupera pasajes del manual, se los entrega como evidencia y devuelve las fuentes junto con la respuesta. Si no hay evidencia suficiente, se abstiene. Los datos incluidos son de estudio; no contienen datos de empleados reales.
+O chatbot consulta um [manual fictício de RH](data/faq_document.txt) para responder perguntas sobre férias, contracheques, acesso e outros procedimentos. Primeiro ele divide e indexa o manual. Depois, a cada pergunta, busca os trechos mais relevantes e usa o conteúdo encontrado para elaborar a resposta. Se o documento não der base suficiente, ele diz que não encontrou a informação. Esse fluxo é chamado **RAG**.
 
-## Inicio rápido en Windows
+## Teste rápido
 
-1. Abre la terminal en la raíz del repositorio y entra al proyecto:
-   ```powershell
-   cd project/project6
-   py -m pip install -r requirements.txt
-   ```
-   Se requiere Python 3.10+. Puedes usar `python` si `py` no está disponible. La primera ejecución del tokenizador puede descargar su vocabulario; las demos posteriores no llaman a OpenAI.
-2. **Demo, sin clave ni cargos de API:**
-   ```powershell
-   py -m src.build_index --demo
-   py main.py --demo "¿Puedo descargar mis recibos de nómina en PDF?"
-   ```
-3. **Modo real:** dentro de **project6**, copia `.env.example` como **`.env`**, abre la copia y pega tu clave después de `OPENAI_API_KEY=`. No pegues la clave en `.env.example`. Puedes usar la misma clave de tu Project 5 si tiene acceso a los modelos. El repositorio ignora `.env`; si una variable ya existe en el terminal, tiene prioridad sobre el archivo.
-   ```powershell
-   py -m src.build_index
-   py main.py "¿Puedo descargar mis recibos de nómina en PDF?" --output outputs/local_answer.json
-   ```
+Abra o terminal do VS Code **dentro de `project6`**. Rode uma linha por vez:
 
-El modo real envía el documento a la [API de embeddings de OpenAI](https://developers.openai.com/api/reference/resources/embeddings/methods/create) al indexar y envía la pregunta más los pasajes recuperados al modelo en cada consulta. Requiere Internet, acceso al modelo y crédito de API. No lo uses con información privada de una empresa sin autorización. En lugar de `.env`, Linux/macOS permite `export OPENAI_API_KEY=...` en tu sesión. Usa `EMBEDDING_MODEL` y `CHAT_MODEL` para cambiar los modelos. Si cambias el modelo de embeddings, reconstruye el índice.
-
-## Entrada y salida
-
-Pregunta: **¿Puedo descargar mis recibos de nómina en PDF?**
-
-```json
-{
-  "user_question": "¿Puedo descargar mis recibos de nómina en PDF?",
-  "system_answer": "Sí, puedes descargar tus propios recibos de nómina en PDF una vez publicados. Fuentes: [faq-008]",
-  "chunks_related": [
-    {"id": "faq-007", "title": "Recibos de nómina: descargar PDF", "text": "…", "tokens": 124, "similarity": 0.708683},
-    {"id": "faq-008", "title": "Recibos de nómina: permisos y formato", "text": "…", "tokens": 121, "similarity": 0.68516}
-  ]
-}
+```powershell
+py -m pip install -r requirements.txt
+py -m src.build_index --demo
+py main.py --demo --human "¿Puedo descargar mis recibos de nómina en PDF?"
 ```
 
-El JSON real incluye el texto completo del contexto recuperado. Las citas que aparecen en `system_answer` identifican los pasajes que respaldan la respuesta. Consulta las tres [salidas completas de la demo](outputs/sample_queries.json). Están marcadas como demo en las [métricas asociadas](outputs/retrieval_metrics.json); no son respuestas generadas por OpenAI.
+O segundo comando deve mostrar **24 trechos e 24 embeddings**. O terceiro mostra a resposta e os títulos dos trechos, sem gastar créditos da OpenAI. Use Python 3.10 ou superior. Se `py` não funcionar, tente `python`. O primeiro uso do tokenizador pode baixar seu vocabulário.
 
-## Cómo funciona
+## Use sua chave da OpenAI
 
-- **Indexación:** [src/build_index.py](src/build_index.py) lee [el documento UTF-8](data/faq_document.txt), aplica el [chunking](src/chunking.py), obtiene un vector por fragmento y guarda textos, IDs y vectores en JSON. El manual tiene 1.793 palabras y 24 chunks de 106 a 128 tokens. La prueba verifica que concatenarlos reproduce todo el documento decodificado.
-- **Chunking:** prioriza los encabezados de FAQ y conserva los párrafos relacionados en la misma unidad. Divide las secciones largas cerca de espacios, con objetivo de 350 tokens, y combina fragmentos cortos. Límite: 50–500 tokens medidos con `cl100k_base`. Así los pasos de un procedimiento suelen viajar juntos al modelo.
-- **Consulta:** [src/query.py](src/query.py) genera el embedding con el modelo del índice; [src/vector_store.py](src/vector_store.py) hace **k-NN exacto por coseno**. El producto punto de vectores normalizados es el coseno. Se eligió el método exacto porque el corpus es pequeño y permite reproducir cada resultado. Para un corpus voluminoso, una base vectorial y ANN serían alternativas.
-- **Generación:** [src/rag.py](src/rag.py) pasa al LLM solo los pasajes recuperados y verifica sus IDs de cita contra los del contexto. `--top-k` acepta de 2 a 5 (por defecto 2). `--min-similarity` controla el filtro (0.30 real; 0.13 demo); si pasan menos de dos pasajes, el chatbot se abstiene y devuelve una lista vacía. El umbral es un punto de partida, no un valor calibrado.
-- **Transparencia:** es RAG porque recupera evidencia antes de redactar. Se puede actualizar el manual y reconstruir el índice sin reentrenar el modelo. El JSON de salida mantiene exactamente tres claves. La demo usa vectores de palabras con hashing y extrae una frase: sirve para practicar y probar el flujo, no sustituye las pruebas con embeddings semánticos y el LLM.
+1. Dentro de `project6`, copie **`.env.example`** para **`.env`**, ao lado da pasta `src`.
+2. No **`.env`**, cole a chave depois de `OPENAI_API_KEY=` e salve. Pode usar a mesma chave do Project 5. O arquivo não deve ir para o GitHub.
+3. Indexe o documento e faça uma consulta real:
 
-## Pruebas, recuperación y bonus
+```powershell
+py -m src.build_index
+py main.py --human "¿Puedo descargar mis recibos de nómina en PDF?"
+```
+
+Depois de indexar, você só precisa rodar a segunda linha para novas perguntas. Para usar outro arquivo `.txt`, indexe com `py -m src.build_index --document caminho/do/arquivo.txt`. Reindexe quando o documento mudar. O modo real usa créditos da API.
+
+### Quer o JSON completo ou testar se ele sabe dizer «não sei»?
+
+- Tire `--human` para ver o JSON completo, incluindo o texto dos trechos recuperados.
+- Pergunte **`¿Cuánto paga la empresa por un seguro dental?`**. Esse dado não está no manual de exemplo, então o chatbot deve dizer que não encontrou informação suficiente.
 
 ```powershell
 py -m unittest discover -s tests -v
-py -m src.benchmark --demo
 ```
 
-Las 13 pruebas cubren integridad y tamaño de los chunks, conteo de embeddings, persistencia, recuperación, formato JSON, citas inválidas, abstención, filtro de instrucciones directas y el contrato del evaluador. En los tres casos etiquetados, la demo recuperó 6 de 6 pasajes relevantes (precisión del 100 % en **esta muestra pequeña**, no en preguntas nuevas). El benchmark comprueba ≥80 % y entre 2 y 5 pasajes por pregunta. Tras indexar en modo real, usa `py -m src.benchmark` para medir ese modo; hace tres consultas reales.
-
-**Evaluador opcional:** tras crear `outputs/local_answer.json` con una consulta real, ejecuta `py -m src.evaluate outputs/local_answer.json`. Devuelve `score` (entero 0–10) y `reason` (al menos 50 caracteres). Evalúa relevancia de pasajes, fidelidad y completitud. Usa una llamada adicional y no altera el JSON de consulta. Es un indicador, no sustituye la revisión humana. Las muestras incluidas y las pruebas no requieren una clave ni validan cargos o disponibilidad en una cuenta real.
+[Arquitetura, avaliação e busca vetorial](TECHNICAL.md) · [Três respostas de exemplo em JSON](outputs/sample_queries.json)

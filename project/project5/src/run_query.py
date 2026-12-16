@@ -1,7 +1,6 @@
 """Run with: python src/run_query.py "Your question" (add --demo for offline)."""
 import argparse
 import csv
-import json
 import re
 import sys
 from decimal import Decimal, InvalidOperation
@@ -14,6 +13,7 @@ if __package__ in (None, ""):
 
 from src.config import load_settings
 from src.core import run_query
+from src.display import print_output, render
 from src.metrics import DEFAULT_MODEL, DEFAULT_RATES, Rates, append_metrics
 from src.provider import call_openai, offline_fixture
 from src.safety import MAX_QUESTION_CHARS
@@ -35,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate a JSON support response with metrics.")
     parser.add_argument("question", nargs="?", help="Question text; omit to read stdin.")
     parser.add_argument("--demo", action="store_true", help="Offline fixture; never sends a request.")
+    parser.add_argument("--human", action="store_true", help="Readable terminal view instead of JSON.")
     parser.add_argument("--metrics", type=Path, default=ROOT / "metrics" / "local_metrics.csv",
                         help="Path of the CSV where each run logs its metrics.")
     args = parser.parse_args(argv)
@@ -68,9 +69,9 @@ def main(argv: list[str] | None = None) -> int:
         append_metrics(args.metrics, result.metrics)
     except (OSError, csv.Error):
         print("Could not write the metrics CSV.", file=sys.stderr)
-        print(json.dumps(result.to_dict(), allow_nan=False))
+        print_output(render(result.to_dict(), human=args.human))
         return 2
-    print(json.dumps(result.to_dict(), allow_nan=False))
+    print_output(render(result.to_dict(), human=args.human))
     return 0 if result.metrics.status in ("ok", "blocked") else 1
 
 

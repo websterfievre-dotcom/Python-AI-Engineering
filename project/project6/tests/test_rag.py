@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +8,7 @@ from unittest.mock import Mock, patch
 
 from src.build_index import build_index
 from src.chunking import chunk_document, read_document
-from src.config import DEFAULT_DOCUMENT
+from src.config import DEFAULT_DOCUMENT, ROOT
 from src.evaluate import evaluate, validate_evaluation
 from src.provider import APIError, DEMO_MODEL, OpenAI, demo_embeddings
 from src.query import query_index
@@ -107,6 +109,21 @@ class RAGTests(unittest.TestCase):
             generate_answer(question, matches, api, "test-model")
         payload = api.structured.call_args.args[2]
         self.assertEqual({row["id"] for row in payload["passages"]}, {m.chunk.id for m in matches})
+
+    def test_formatting_preserves_accents_and_human_output_keeps_saved_json(self):
+        question = CASES[2][0]
+        with tempfile.TemporaryDirectory() as directory:
+            index_path = Path(directory) / "index.json"
+            saved = Path(directory) / "answer.json"
+            save_index(self.index, index_path)
+            args = [sys.executable, "main.py", "--demo", "--index", str(index_path), question]
+            standard = subprocess.run(args, cwd=ROOT, check=True, capture_output=True, encoding="utf-8")
+            human = subprocess.run([*args, "--human", "--output", str(saved)], cwd=ROOT,
+                                   check=True, capture_output=True, encoding="utf-8")
+            self.assertEqual(json.loads(saved.read_text(encoding="utf-8")), json.loads(standard.stdout))
+        self.assertIn("nómina", standard.stdout)
+        self.assertIn("Trechos consultados", human.stdout)
+        self.assertIn("[faq-008]", human.stdout)
 
     def test_demo_query_rejects_wrong_index_mode(self):
         with tempfile.TemporaryDirectory() as directory:
