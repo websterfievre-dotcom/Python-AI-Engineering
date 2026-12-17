@@ -15,9 +15,8 @@ from .agents.extraction_agent import ExtractionAgent
 from .gateway import ModelOutputError, OpenAIGateway
 from .image_parser import InputError, load_image, parse_contract_image
 from .models import ContractChangeOutput
+from .setup_env import ROOT, ensure_env
 from .tracing import Trace
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def analyze(original, amendment, gateway, trace):
@@ -79,9 +78,10 @@ def main(argv=None):
     mode.add_argument("--demo", action="store_true", help="Exemplos locais; não usa chaves ou rede")
     mode.add_argument("--trace-demo", action="store_true", help="Exemplos locais; envia a execução ao Langfuse")
     args = parser.parse_args(argv)
-    load_dotenv(ROOT / ".env", override=False)
     client = None
     try:
+        ensure_env()
+        load_dotenv(ROOT / ".env", override=False)
         original, amendment = load_image(args.original), load_image(args.amendment)
         if not (args.demo or args.trace_demo) and not os.getenv("OPENAI_API_KEY"):
             raise InputError("Preencha OPENAI_API_KEY no .env.")

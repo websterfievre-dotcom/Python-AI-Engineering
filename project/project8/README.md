@@ -16,10 +16,10 @@ O caso simples deve mostrar a cláusula **2**: USD 800 → 950 e dia 10 → 15. 
 
 ## 2. Testar de verdade com OpenAI e Langfuse
 
-Ainda na mesma pasta, crie o arquivo local `.env` sem sobrescrever um que já existe:
+O projeto cria o arquivo local `.env` na primeira execução, inclusive na demo. Se ele já existir, não muda nada. Para criar e abrir o arquivo sem rodar a comparação, execute dentro de `project8`:
 
 ```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+py -m src.setup_env
 notepad .env
 ```
 

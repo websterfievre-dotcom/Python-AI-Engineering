@@ -18,6 +18,7 @@ from src.gateway import OpenAIGateway
 from src.image_parser import InputError, load_image
 from src.main import ROOT, analyze
 from src.models import ContractChangeOutput, ParsedContract
+from src.setup_env import ensure_env
 from src.tracing import Trace
 
 FIXTURES = ROOT / "data/test_contracts"
@@ -49,6 +50,16 @@ def fixtures(name):
 
 
 class ProjectTests(unittest.TestCase):
+    def test_env_created_once_and_existing_values_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".env.example").write_bytes(b"OPENAI_API_KEY=\n")
+            self.assertTrue(ensure_env(root))
+            self.assertEqual((root / ".env").read_bytes(), b"OPENAI_API_KEY=\n")
+            (root / ".env").write_bytes(b"OPENAI_API_KEY=local-test-value\n")
+            self.assertFalse(ensure_env(root))
+            self.assertEqual((root / ".env").read_bytes(), b"OPENAI_API_KEY=local-test-value\n")
+
     def test_cli_simple(self):
         command = [sys.executable, "-m", "src.main", "--demo", "data/test_contracts/simple_original.png",
                    "data/test_contracts/simple_amendment.png"]
