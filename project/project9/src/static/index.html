@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Triagem de documentos · Project 9</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <div class="eyebrow">PYTHON AI ENGINEERING · PROJECT 9</div>
+      <h1>Triagem de documentos</h1>
+      <p>Confira se a imagem parece ser um documento de identidade e está legível para revisão.</p>
+      <div class="mode" id="mode" role="status">Carregando modo…</div>
+    </header>
+    <div class="layout">
+      <section class="card" aria-labelledby="upload-title">
+        <h2 id="upload-title">1. Escolha a imagem</h2>
+        <p class="muted">Use somente material fictício. PNG ou JPEG, até 5 MiB.</p>
+        <div class="samples" aria-label="Imagens fictícias de exemplo">
+          <button type="button" class="sample" data-example="legivel">Identidade legível</button>
+          <button type="button" class="sample" data-example="borrada">Foto borrada</button>
+          <button type="button" class="sample" data-example="recibo">Recibo</button>
+        </div>
+        <label class="file" for="document">Ou escolha um arquivo do computador</label>
+        <input type="file" id="document" accept="image/png,image/jpeg">
+        <div id="preview-box" class="preview" hidden>
+          <img id="preview" alt="Prévia da imagem selecionada">
+        </div>
+        <p class="filename" id="filename" aria-live="polite"></p>
+        <button type="button" id="submit" class="primary" disabled>Analisar imagem</button>
+      </section>
+      <section class="card" aria-labelledby="result-title">
+        <h2 id="result-title">2. Veja o resultado</h2>
+        <div class="result" id="result" data-status="empty" aria-live="polite" aria-atomic="true">
+          <p class="result-title" id="outcome">Nenhuma análise ainda</p>
+          <p id="message">Escolha um exemplo e clique em <strong>Analisar imagem</strong>.</p>
+          <dl id="details" hidden>
+            <div><dt>Tipo encontrado</dt><dd id="kind"></dd></div>
+            <div><dt>Qualidade da foto</dt><dd id="quality"></dd></div>
+          </dl>
+        </div>
+        <p class="note"><strong>Importante:</strong> a triagem não verifica autenticidade nem confirma de quem é o documento.</p>
+      </section>
+    </div>
+    <footer>Projeto de estudo · FastAPI e OpenAI Vision</footer>
+  </main>
+</body>
+</html>
