@@ -1,0 +1,13 @@
+{
+  "sections_changed": [
+    "2",
+    "3",
+    "5"
+  ],
+  "topics_touched": [
+    "Alcance territorial",
+    "Restricción de uso",
+    "Incidentes de seguridad"
+  ],
+  "summary_of_the_change": "MODIFICACIÓN (2. Alcance territorial): antes: El acuerdo se aplica únicamente en Argentina. Ahora: El acuerdo se aplica en Argentina y Uruguay.\nELIMINACIÓN (3. Restricción de uso): Se prohíbe usar la información para pruebas internas.\nADICIÓN (5. Incidentes de seguridad): Las partes notificarán incidentes de seguridad dentro de 48 horas."
+}

@@ -1,0 +1,22 @@
+{
+  "20d5bc589ac6f2476e5bd176a4f34179377730475711f0ef613d76fd7ab93f63": {
+    "file": "simple_original.png",
+    "text": "CONTRATO DE SERVICIOS | SIMULADO\nLegalMove · Caso 1 · Original\n\n1. Servicio\nLa empresa prestará mantenimiento remoto de software.\n2. Honorarios\nEl cliente abonará USD 800 al mes, con vencimiento el día 10 de cada mes.\n3. Canal de atención\nLas solicitudes de soporte se enviarán por correo electrónico.",
+    "unreadable_regions": []
+  },
+  "9aaa626b0e219a291618b16dcd013117c4acb2b67946d51a47d197107724463f": {
+    "file": "simple_amendment.png",
+    "text": "ADENDA DE HONORARIOS | SIMULADA\nLegalMove · Caso 1 · Adenda parcial\n\nEsta adenda sustituye únicamente la cláusula 2 del contrato de servicios.\n2. Honorarios\nEl cliente abonará USD 950 al mes, con vencimiento el día 15 de cada mes.\n\nEl resto del contrato permanece sin cambios.",
+    "unreadable_regions": []
+  },
+  "3f2b175388c4b80aff22f61156873c677c4796d406a1aa8a0cf526fa46836b1a": {
+    "file": "complex_original.png",
+    "text": "ACUERDO DE CONFIDENCIALIDAD | SIMULADO\nLegalMove · Caso 2 · Original\n\n1. Objeto\nLas partes protegerán la información técnica intercambiada en el proyecto.\n2. Alcance territorial\nEl acuerdo se aplica únicamente en Argentina.\n3. Restricción de uso\nSe prohíbe usar la información para pruebas internas.\n4. Vigencia\nEl acuerdo tendrá una vigencia de 24 meses.",
+    "unreadable_regions": []
+  },
+  "d8bfb5270c24d358c38dfd8165933298f0984ff5000943cbbd83261fbaffa6aa": {
+    "file": "complex_amendment.png",
+    "text": "ACUERDO DE CONFIDENCIALIDAD | SIMULADO\nLegalMove · Caso 2 · Versión consolidada\n\nEsta versión sustituye íntegramente el acuerdo original y elimina expresamente la cláusula 3.\n1. Objeto\nLas partes protegerán la información técnica intercambiada en el proyecto.\n2. Alcance territorial\nEl acuerdo se aplica en Argentina y Uruguay.\n4. Vigencia\nEl acuerdo tendrá una vigencia de 24 meses.\n5. Incidentes de seguridad\nLas partes notificarán incidentes de seguridad dentro de 48 horas.",
+    "unreadable_regions": []
+  }
+}
